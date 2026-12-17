@@ -1024,11 +1024,68 @@ function kartenboxDatei(kontrolle) {
 // ======================================================================
 let QR_SVG = '';
 const qrHtml = mm => `<div style="width:${mm}mm;height:${mm}mm">${QR_SVG.replace('<svg ', '<svg style="width:100%;height:100%;display:block" ')}</div>`;
+// ======================================================================
+// GESCHENKPAPIER (A3 quer, nahtlos aneinanderlegbar)
+// ======================================================================
+function geschenkpapierDatei(variante) {
+  const W = 420, H = 297;
+  const farben = variante === 'gruen'
+    ? { bg1: '#1f6b4a', bg2: '#123d2f', muster: '#2a7d58', text: P.goldHell, kreis: P.creme }
+    : { bg1: '#c8102e', bg2: '#8e0b21', muster: '#d42a45', text: P.goldHell, kreis: P.creme };
+  const zutaten = D.orte.map(o => assetFuer(o.ding.emoji)).filter(Boolean);
+  const r = rng(variante === 'gruen' ? 4242 : 1717);
+  // Motive definieren (einmal), dann per <use> platzieren
+  let defs = zutaten.map((f, i) => `<symbol id="z${i}" viewBox="0 0 30 30" overflow="visible">
+      <circle cx="15" cy="15.6" r="14.2" fill="#000" opacity="0.18"/>
+      <circle cx="15" cy="15" r="14.2" fill="${farben.kreis}"/>
+      <circle cx="15" cy="15" r="12.6" fill="none" stroke="${P.gold}" stroke-width="0.7"/>
+      <image href="${assetDaten(f)}" x="3.2" y="3.2" width="23.6" height="23.6"/></symbol>`).join('');
+  const flocke = `<g stroke="#fff" stroke-width="0.9" stroke-linecap="round" fill="none">${[0, 60, 120].map(a => `<g transform="rotate(${a})"><line x1="0" y1="-6" x2="0" y2="6"/><path d="M-1.8 -4.6 L0 -3.2 L1.8 -4.6 M-1.8 4.6 L0 3.2 L1.8 4.6"/></g>`).join('')}</g>`;
+  defs += `<symbol id="flocke" viewBox="-7 -7 14 14" overflow="visible">${flocke}</symbol>`;
+  defs += `<symbol id="stern" viewBox="-10 -10 20 20" overflow="visible"><path d="${stern5(0, 0, 9.5)}" fill="${P.gold}" stroke="${P.goldHell}" stroke-width="0.6" stroke-linejoin="round"/></symbol>`;
+  defs += `<symbol id="funkel" viewBox="-10 -10 20 20" overflow="visible"><path d="${stern4(0, 0, 9.5)}" fill="${P.goldHell}"/></symbol>`;
+  defs += `<symbol id="palme" viewBox="-18 -13 36 16" overflow="visible">${stechpalme(0, 0, 1, 0)}</symbol>`;
+  defs += `<symbol id="schrift" viewBox="-60 -12 120 24" overflow="visible"><text x="0" y="0" text-anchor="middle" font-family="${SERIF}" font-size="9" fill="${farben.text}">Susis <tspan font-style="italic">perfektes</tspan> Weihnachtsdinner</text><text x="0" y="8" text-anchor="middle" font-family="Fredoka" font-weight="500" font-size="4.2" letter-spacing="0.6" fill="${farben.text}" opacity="0.85">✦ FROHE WEIHNACHTEN ✦</text></symbol>`;
+  // Hintergrundmuster: feine Rauten + Punkte
+  defs += `<pattern id="raute" width="14" height="14.85" patternUnits="userSpaceOnUse"><path d="M7 0 L14 7.425 L7 14.85 L0 7.425Z" fill="none" stroke="${farben.muster}" stroke-width="0.5"/><circle cx="7" cy="7.425" r="0.9" fill="${farben.muster}"/></pattern>`;
+  // Gitter 7 x 6 Zellen (60 x 49,5 mm) – Zellen wiederholen sich exakt an den Blatträndern
+  const nx = 7, ny = 6, cw = W / nx, ch = H / ny;
+  const motive = [];
+  let zi = 0;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const versatz = (j % 2) * cw / 2;
+    const cx = i * cw + cw / 2 + versatz + (r() - 0.5) * 8, cy = j * ch + ch / 2 + (r() - 0.5) * 8;
+    const typ = (i + j * 3) % 5;
+    if (typ === 4 && (i + j) % 2 === 0) motive.push({ id: 'schrift', cx, cy, w: 64, h: 13, rot: (r() - 0.5) * 16 });
+    else if (typ === 2 && j % 2) motive.push({ id: 'palme', cx, cy, w: 36, h: 16, rot: (r() - 0.5) * 50 });
+    else { motive.push({ id: 'z' + (zi % zutaten.length), cx, cy, w: 31, h: 31, rot: (r() - 0.5) * 24 }); zi += 3; }
+    // kleine Füller zwischen den Hauptmotiven
+    const fx = i * cw + versatz + (r() - 0.5) * 10, fy = j * ch + (r() - 0.5) * 10;
+    motive.push({ id: r() < 0.5 ? 'stern' : 'flocke', cx: fx + 2, cy: fy + 2, w: 9 + r() * 4, h: 9 + r() * 4, rot: r() * 60 });
+    motive.push({ id: r() < 0.6 ? 'funkel' : 'flocke', cx: i * cw + versatz + cw * (0.15 + r() * 0.2), cy: j * ch + ch * (0.6 + r() * 0.25), w: 6, h: 6, rot: 0 });
+    motive.push({ id: 'funkel', cx: i * cw + versatz + cw * (0.7 + r() * 0.2), cy: j * ch + ch * (0.12 + r() * 0.2), w: 4.5, h: 4.5, rot: 0 });
+  }
+  // Rand-Kopien, damit sich die Blätter nahtlos aneinanderfügen
+  let use = '';
+  for (const m of motive) for (const dx of [-W, 0, W]) for (const dy of [-H, 0, H]) {
+    const x = m.cx + dx, y = m.cy + dy, ra = Math.max(m.w, m.h) / 2 + 2;
+    if (x + ra < 0 || x - ra > W || y + ra < 0 || y - ra > H) continue;
+    use += `<use href="#${m.id}" x="${-m.w / 2}" y="${-m.h / 2}" width="${m.w}" height="${m.h}" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${m.rot.toFixed(1)})"/>`;
+  }
+  const svg = `<svg width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}"><defs>${defs}
+    <radialGradient id="bg" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="${farben.bg1}"/><stop offset="1" stop-color="${farben.bg1}"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="${farben.bg1}"/><rect width="${W}" height="${H}" fill="url(#raute)"/>${use}</svg>`;
+  const css = `@page{size:420mm 297mm;margin:0}.page{width:420mm;height:297mm}svg{display:block}`;
+  const seiten = 4;
+  const body = Array.from({ length: seiten }, () => `<div class="page">${svg}</div>`).join('');
+  return { name: `08_Geschenkpapier_${variante === 'gruen' ? 'gruen' : 'rot'}_A3`, html: htmlDoc('Geschenkpapier', css, body) };
+}
+
 async function main() {
   QR_SVG = D.onlineLink ? await require('qrcode').toString(D.onlineLink, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1f4d38', light: '#ffffff' } }) : '';
   assetsRegistrieren();
   const sl = suchlistenDatei();
-  const dateien = [...planDateien(), regelDatei(), kartenDatei(), sl, gegenstaendeDatei(sl.tint), figurenDatei(), figurenDatei(0.75), deckelDatei(), schachtelDatei(false), schachtelDatei(true), ...meinspielKartenDateien(), kartenboxDatei(false), kartenboxDatei(true)];
+  const dateien = [...planDateien(), regelDatei(), kartenDatei(), sl, gegenstaendeDatei(sl.tint), figurenDatei(), figurenDatei(0.75), deckelDatei(), schachtelDatei(false), schachtelDatei(true), ...meinspielKartenDateien(), kartenboxDatei(false), kartenboxDatei(true), geschenkpapierDatei('rot'), geschenkpapierDatei('gruen')].filter(d => !process.env.NUR || d.name.includes(process.env.NUR));
   const browser = await chromium.launch();
   const page = await browser.newPage();
   for (const d of dateien) {
