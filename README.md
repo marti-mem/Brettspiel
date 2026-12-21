@@ -76,6 +76,7 @@ Nach dem [Gestaltungsleitfaden 63 × 88 mm](https://www.meinspiel.de/gestaltungs
 | `06_Spielfiguren_klein_30cm-Brett_A4.pdf` | 10 Falt-Figuren (24 mm breit) für das meinspiel.de-Brett 30 × 30 cm | Nur Vorderseite, Karton 200–250 g/m² |
 | `07_Schachteldeckel_A4.pdf` | Titelbild zum Aufkleben auf eine Schachtel | Fotopapier oder Karton |
 | `08_Geschenkpapier_rot_A3.pdf` / `08_Geschenkpapier_gruen_A3.pdf` | Geschenkpapier, 4 × A3 quer, Muster läuft über die Blattränder nahtlos weiter. Für die meinspiel.de-Schachtel (ca. 32 × 23 × 3,5 cm) reichen 2 Blätter (zusammen 42 × 59 cm), mit 4 Blättern (84 × 59 cm) bleibt viel Spielraum. Blätter mit ca. 1 cm Überlappung von hinten mit Tixo zusammenkleben | dünnes Papier 80–100 g, randlos oder weißen Rand abschneiden |
+| `09_Weihnachtskarte_14x14cm_A4.pdf` | Klappkarte, gefaltet 14 × 14 cm (passt ins Kuvert 16 × 16 cm). 2 Seiten A4 quer: Seite 1 außen, Seite 2 innen. Beidseitig drucken, „an der kurzen Kante spiegeln“, tatsächliche Größe (100 %). An den Schnittmarken bzw. am gestrichelten Rahmen schneiden, an der Falzmarke in der Mitte falten | Karton 200–250 g |
 
 Wichtig: Immer in **Originalgröße (100 %)** drucken, also nicht „An Seite anpassen“ wählen.
 

@@ -1081,11 +1081,83 @@ function geschenkpapierDatei(variante) {
   return { name: `08_Geschenkpapier_${variante === 'gruen' ? 'gruen' : 'rot'}_A3`, html: htmlDoc('Geschenkpapier', css, body) };
 }
 
+// ======================================================================
+// WEIHNACHTSKARTE (Klappkarte 14 x 14 cm für Kuvert 16 x 16 cm, A4 quer, beidseitig)
+// ======================================================================
+function grusskarteDatei() {
+  const PW = 297, PH = 210, K = 140, BL = 3;
+  const x0 = (PW - 2 * K) / 2, y0 = (PH - K) / 2;
+  const rahmen = (`<rect x="${x0}" y="${y0}" width="${2 * K}" height="${K}" fill="none" stroke="#777" stroke-width="0.15" stroke-dasharray="1.5 1"/>`);
+  const falz = `<line x1="${x0 + K}" y1="${y0 - 9}" x2="${x0 + K}" y2="${y0 - 3}" stroke="#000" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+    <line x1="${x0 + K}" y1="${y0 + K + 3}" x2="${x0 + K}" y2="${y0 + K + 9}" stroke="#000" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+    <text x="${x0 + K}" y="${y0 + K + 13}" font-size="2.6" text-anchor="middle" fill="#888" font-family="Nunito">Falz</text>`;
+  const marken = markenSvg(PW, PH, schnittmarken(x0 - 0, y0, 2 * K, K) + rahmen + falz);
+  const hinweis = t => `<div class="seitenhinweis" style="left:${x0}mm;top:${y0 - 14}mm">${t}</div>`;
+  const zutatenReihe = sz => `<div class="reihe">${D.orte.map(o => `<div style="--f:${o.farbe}">${emoHtml(o.ding.emoji, sz)}</div>`).join('')}</div>`;
+  const flaeche = (inhalt, cls) => `<div class="karte ${cls}" style="left:${x0 - BL}mm;top:${y0 - BL}mm;width:${2 * K + 2 * BL}mm;height:${K + 2 * BL}mm">${inhalt}</div>`;
+  const css = `@page{size:A4 landscape;margin:0}
+  .page{width:297mm;height:210mm;background:#fff}
+  .karte{position:absolute;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .aussen{background-size:cover;background-position:center}
+  .aussen .panel.vorn::before{content:'';position:absolute;inset:${BL + 5}mm ${BL + 5}mm ${BL + 5}mm 5mm;border:0.8mm solid #d4a537;border-radius:5mm}
+  .susi{width:72mm;height:72mm;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 1.6mm #d4a537,0 0 0 3.2mm #fbf4e6,0 0 0 3.7mm #d4a537,0 2mm 6mm rgba(20,40,80,.45)}
+  .schild{margin-top:6mm;background:rgba(251,244,230,.96);border-radius:4mm;padding:3mm 7mm 3.2mm;box-shadow:0 0 0 0.6mm #d4a537,0 1.5mm 4mm rgba(20,40,80,.3)}
+  .fw{font-family:${SERIF};font-size:9.5mm;color:#c8102e;line-height:1}
+  .fw i{color:#b8862b}
+  .fw2{font-family:${SERIF};font-style:italic;font-size:6mm;color:#1f6b4a;margin-top:1mm}
+  .rueck .box{background:rgba(251,244,230,.94);border-radius:4mm;padding:4mm 5mm;box-shadow:0 0 0 0.5mm #d4a537;width:96mm}
+  .rueck .t{font-family:${SERIF};font-size:5.2mm;color:#c8102e;line-height:1.1}
+  .rueck .t i{color:#b8862b}
+  .rueck .u{font-family:Fredoka;font-size:3.2mm;color:#1f6b4a;margin-top:1.5mm}
+  .reihe{display:flex;gap:1.6mm;justify-content:center;flex-wrap:wrap;margin:3mm 0 1mm}
+  .reihe{flex-wrap:nowrap}.reihe div{flex:none;width:9.5mm;height:9.5mm;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0.5mm var(--f),0 0 0 0.9mm #d4a537}
+  .rueck .reihe{gap:1.3mm}.rueck .reihe div{width:8.6mm;height:8.6mm}
+  .innen{background:#fbf4e6}
+  .innen .panel{padding:${BL + 9}mm 11mm ${BL + 9}mm}
+  .innen .panel.l{padding-left:${BL + 11}mm}
+  .innen .panel.r{padding-right:${BL + 11}mm}
+  .innen .panel::before{content:'';position:absolute;inset:${BL + 4}mm 4mm;border:0.35mm solid #d4a537;border-radius:4mm}
+  .innen .panel.l::before{left:${BL + 4}mm}
+  .innen .panel.r::before{right:${BL + 4}mm}
+  .innen .ecke{position:absolute}
+  .titel{font-family:${SERIF};font-size:7.6mm;color:#c8102e;line-height:1.05}
+  .titel i{color:#b8862b}
+  .zitat{font-family:Nunito;font-size:3.6mm;line-height:1.5;color:#3a3a3a;margin-top:4mm}
+  .zitat b{color:#1f6b4a}
+  .anrede{font-family:${SERIF};font-style:italic;font-size:7mm;color:#c8102e;text-align:left;width:100%}
+  .text{font-family:Nunito;font-size:3.55mm;line-height:1.55;color:#3a3a3a;text-align:left;margin-top:2.5mm;width:100%}
+  .linien{width:100%;margin-top:3mm}
+  .linien div{border-bottom:0.25mm dotted #c9a96a;height:7.5mm}
+  .gruss{font-family:${SERIF};font-style:italic;font-size:5.2mm;color:#1f6b4a;text-align:right;width:100%;margin-top:3mm}
+  .gruss small{display:block;font-family:Nunito;font-style:normal;font-size:2.8mm;color:#9a8a6a;margin-top:0.5mm}`;
+  const ecke = (l, t, rot) => `<div class="ecke" style="${l};${t}">${stechpalmeHtml(13, rot)}</div>`;
+  const aussen = flaeche(`
+    <div class="panel rueck"><div class="box">${sternHtml(6)}<div class="t">Susis <i>perfektes</i><br>Weihnachtsdinner</div>
+      <div class="u">${esc(D.untertitel)}</div>${zutatenReihe(5.6)}</div></div>
+    <div class="panel vorn"><div class="susi" style="background-image:url(${bildUri('susi_mitte.jpg') || ''})"></div>
+      <div class="schild"><div class="fw">Frohe <i>Weihnachten</i></div><div class="fw2">liebe Susi!</div></div></div>`, 'aussen" style="background-image:url(' + (bildUri('hintergrund.jpg') || '') + ');left:' + (x0 - BL) + 'mm;top:' + (y0 - BL) + 'mm;width:' + (2 * K + 2 * BL) + 'mm;height:' + (K + 2 * BL) + 'mm');
+  const innen = flaeche(`
+    <div class="panel l">${ecke('left:' + (BL + 7) + 'mm', 'top:' + (BL + 8) + 'mm', -15)}
+      <div class="titel">Das <i>perfekte</i><br>Weihnachtsdinner</div>
+      ${zutatenReihe(7)}
+      <div class="zitat">Maroni vom Maronistand, Kipferl aus der Bäckerei,<br>Karotten vom Sini Markt, Erdäpfel vom Bauernhof,<br>Eier, Kerze, Kinderpunsch – <b>und natürlich das Geheimrezept!</b></div>
+      ${sternHtml(7)}</div>
+    <div class="panel r">${ecke('right:' + (BL + 7) + 'mm', 'top:' + (BL + 8) + 'mm', 15)}
+      <div class="anrede">Liebe Susi,</div>
+      <div class="text">frohe Weihnachten! Dein Wichtel hat dir ein ganz besonderes Weihnachtsdinner gezaubert. Jetzt brauchst du nur noch fleißige Chef-Gehilfen und Chef-Gehilfinnen – viel Spaß beim Würfeln, Sammeln und Lachen!</div>
+      <div class="linien"><div></div><div></div><div></div></div>
+      <div class="gruss">Dein Wichtel<small>✦ Guten Appetit & schöne Feiertage ✦</small></div></div>`, 'innen');
+  const body = `<div class="page">${aussen}${marken}${hinweis('Seite 1 · Außenseite (links Rückseite, rechts Vorderseite)')}</div>
+    <div class="page">${innen}${marken}${hinweis('Seite 2 · Innenseite – beidseitig drucken, „an der kurzen Kante spiegeln“')}</div>`;
+  return { name: '09_Weihnachtskarte_14x14cm_A4', html: htmlDoc('Weihnachtskarte', css, body) };
+}
+
 async function main() {
   QR_SVG = D.onlineLink ? await require('qrcode').toString(D.onlineLink, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#1f4d38', light: '#ffffff' } }) : '';
   assetsRegistrieren();
   const sl = suchlistenDatei();
-  const dateien = [...planDateien(), regelDatei(), kartenDatei(), sl, gegenstaendeDatei(sl.tint), figurenDatei(), figurenDatei(0.75), deckelDatei(), schachtelDatei(false), schachtelDatei(true), ...meinspielKartenDateien(), kartenboxDatei(false), kartenboxDatei(true), geschenkpapierDatei('rot'), geschenkpapierDatei('gruen')].filter(d => !process.env.NUR || d.name.includes(process.env.NUR));
+  const dateien = [...planDateien(), regelDatei(), kartenDatei(), sl, gegenstaendeDatei(sl.tint), figurenDatei(), figurenDatei(0.75), deckelDatei(), schachtelDatei(false), schachtelDatei(true), ...meinspielKartenDateien(), kartenboxDatei(false), kartenboxDatei(true), geschenkpapierDatei('rot'), geschenkpapierDatei('gruen'), grusskarteDatei()].filter(d => !process.env.NUR || d.name.includes(process.env.NUR));
   const browser = await chromium.launch();
   const page = await browser.newPage();
   for (const d of dateien) {
