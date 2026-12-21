@@ -1082,7 +1082,7 @@ function geschenkpapierDatei(variante) {
 }
 
 // ======================================================================
-// WEIHNACHTSKARTE (Klappkarte 14 x 14 cm für Kuvert 16 x 16 cm, A4 quer, beidseitig)
+// WEIHNACHTSKARTE (Klappkarte 14 x 14 cm für Kuvert 16 x 16 cm, A4 quer, einseitig – innen frei)
 // ======================================================================
 function grusskarteDatei() {
   const PW = 297, PH = 210, K = 140, BL = 3;
@@ -1093,7 +1093,6 @@ function grusskarteDatei() {
     <text x="${x0 + K}" y="${y0 + K + 13}" font-size="2.6" text-anchor="middle" fill="#888" font-family="Nunito">Falz</text>`;
   const marken = markenSvg(PW, PH, schnittmarken(x0 - 0, y0, 2 * K, K) + rahmen + falz);
   const hinweis = t => `<div class="seitenhinweis" style="left:${x0}mm;top:${y0 - 14}mm">${t}</div>`;
-  const zutatenReihe = sz => `<div class="reihe">${D.orte.map(o => `<div style="--f:${o.farbe}">${emoHtml(o.ding.emoji, sz)}</div>`).join('')}</div>`;
   const flaeche = (inhalt, cls) => `<div class="karte ${cls}" style="left:${x0 - BL}mm;top:${y0 - BL}mm;width:${2 * K + 2 * BL}mm;height:${K + 2 * BL}mm">${inhalt}</div>`;
   const css = `@page{size:A4 landscape;margin:0}
   .page{width:297mm;height:210mm;background:#fff}
@@ -1106,50 +1105,15 @@ function grusskarteDatei() {
   .fw{font-family:${SERIF};font-size:9.5mm;color:#c8102e;line-height:1}
   .fw i{color:#b8862b}
   .fw2{font-family:${SERIF};font-style:italic;font-size:6mm;color:#1f6b4a;margin-top:1mm}
-  .rueck .box{background:rgba(251,244,230,.94);border-radius:4mm;padding:4mm 5mm;box-shadow:0 0 0 0.5mm #d4a537;width:96mm}
-  .rueck .t{font-family:${SERIF};font-size:5.2mm;color:#c8102e;line-height:1.1}
-  .rueck .t i{color:#b8862b}
-  .rueck .u{font-family:Fredoka;font-size:3.2mm;color:#1f6b4a;margin-top:1.5mm}
-  .reihe{display:flex;gap:1.6mm;justify-content:center;flex-wrap:wrap;margin:3mm 0 1mm}
-  .reihe{flex-wrap:nowrap}.reihe div{flex:none;width:9.5mm;height:9.5mm;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0.5mm var(--f),0 0 0 0.9mm #d4a537}
-  .rueck .reihe{gap:1.3mm}.rueck .reihe div{width:8.6mm;height:8.6mm}
-  .innen{background:#fbf4e6}
-  .innen .panel{padding:${BL + 9}mm 11mm ${BL + 9}mm}
-  .innen .panel.l{padding-left:${BL + 11}mm}
-  .innen .panel.r{padding-right:${BL + 11}mm}
-  .innen .panel::before{content:'';position:absolute;inset:${BL + 4}mm 4mm;border:0.35mm solid #d4a537;border-radius:4mm}
-  .innen .panel.l::before{left:${BL + 4}mm}
-  .innen .panel.r::before{right:${BL + 4}mm}
-  .innen .ecke{position:absolute}
-  .titel{font-family:${SERIF};font-size:7.6mm;color:#c8102e;line-height:1.05}
-  .titel i{color:#b8862b}
-  .zitat{font-family:Nunito;font-size:3.6mm;line-height:1.5;color:#3a3a3a;margin-top:4mm}
-  .zitat b{color:#1f6b4a}
-  .anrede{font-family:${SERIF};font-style:italic;font-size:7mm;color:#c8102e;text-align:left;width:100%}
-  .text{font-family:Nunito;font-size:3.55mm;line-height:1.55;color:#3a3a3a;text-align:left;margin-top:2.5mm;width:100%}
-  .linien{width:100%;margin-top:3mm}
-  .linien div{border-bottom:0.25mm dotted #c9a96a;height:7.5mm}
-  .gruss{font-family:${SERIF};font-style:italic;font-size:5.2mm;color:#1f6b4a;text-align:right;width:100%;margin-top:3mm}
-  .gruss small{display:block;font-family:Nunito;font-style:normal;font-size:2.8mm;color:#9a8a6a;margin-top:0.5mm}`;
-  const ecke = (l, t, rot) => `<div class="ecke" style="${l};${t}">${stechpalmeHtml(13, rot)}</div>`;
+  .rmotiv{background:rgba(251,244,230,.92);border-radius:5mm;padding:4mm 8mm 3.5mm;box-shadow:0 0 0 0.5mm #d4a537;display:flex;flex-direction:column;align-items:center}
+  .rt{font-family:${SERIF};font-style:italic;font-size:6mm;color:#c8102e;margin-top:1mm}
+  .rs{display:flex;gap:1.5mm;align-items:center;margin-top:1.5mm}
+  .rs svg{display:block}`;
   const aussen = flaeche(`
-    <div class="panel rueck"><div class="box">${sternHtml(6)}<div class="t">Susis <i>perfektes</i><br>Weihnachtsdinner</div>
-      <div class="u">${esc(D.untertitel)}</div>${zutatenReihe(5.6)}</div></div>
+    <div class="panel rueck"><div class="rmotiv">${stechpalmeHtml(16)}<div class="rt">Weihnachten 2026</div><div class="rs">${sternHtml(3.2)}${sternHtml(4.4)}${sternHtml(3.2)}</div></div></div>
     <div class="panel vorn"><div class="susi" style="background-image:url(${bildUri('susi_mitte.jpg') || ''})"></div>
       <div class="schild"><div class="fw">Frohe <i>Weihnachten</i></div><div class="fw2">liebe Susi!</div></div></div>`, 'aussen" style="background-image:url(' + (bildUri('hintergrund.jpg') || '') + ');left:' + (x0 - BL) + 'mm;top:' + (y0 - BL) + 'mm;width:' + (2 * K + 2 * BL) + 'mm;height:' + (K + 2 * BL) + 'mm');
-  const innen = flaeche(`
-    <div class="panel l">${ecke('left:' + (BL + 7) + 'mm', 'top:' + (BL + 8) + 'mm', -15)}
-      <div class="titel">Das <i>perfekte</i><br>Weihnachtsdinner</div>
-      ${zutatenReihe(7)}
-      <div class="zitat">Maroni vom Maronistand, Kipferl aus der Bäckerei,<br>Karotten vom Sini Markt, Erdäpfel vom Bauernhof,<br>Eier, Kerze, Kinderpunsch – <b>und natürlich das Geheimrezept!</b></div>
-      ${sternHtml(7)}</div>
-    <div class="panel r">${ecke('right:' + (BL + 7) + 'mm', 'top:' + (BL + 8) + 'mm', 15)}
-      <div class="anrede">Liebe Susi,</div>
-      <div class="text">frohe Weihnachten! Dein Wichtel hat dir ein ganz besonderes Weihnachtsdinner gezaubert. Jetzt brauchst du nur noch fleißige Chef-Gehilfen und Chef-Gehilfinnen – viel Spaß beim Würfeln, Sammeln und Lachen!</div>
-      <div class="linien"><div></div><div></div><div></div></div>
-      <div class="gruss">Dein Wichtel<small>✦ Guten Appetit & schöne Feiertage ✦</small></div></div>`, 'innen');
-  const body = `<div class="page">${aussen}${marken}${hinweis('Seite 1 · Außenseite (links Rückseite, rechts Vorderseite)')}</div>
-    <div class="page">${innen}${marken}${hinweis('Seite 2 · Innenseite – beidseitig drucken, „an der kurzen Kante spiegeln“')}</div>`;
+  const body = `<div class="page">${aussen}${marken}${hinweis('Außenseite (links Rückseite, rechts Vorderseite) · einseitig drucken, Innenseite bleibt frei zum Selberschreiben')}</div>`;
   return { name: '09_Weihnachtskarte_14x14cm_A4', html: htmlDoc('Weihnachtskarte', css, body) };
 }
 
