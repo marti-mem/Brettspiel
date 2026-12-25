@@ -15,10 +15,12 @@ Der Dateiname muss genau so heißen:
 | Lukas   | `lukas.jpg`                   |
 | Astrid  | `astrid.jpg`                  |
 | Martin  | `marti.jpg`                   |
+| Christl | `christl.jpg`                 |
+| Andy    | `andy.jpg`                    |
 
 Erlaubt sind `.jpg`, `.jpeg`, `.png` und `.webp`. Danach `npm run build` ausführen.
 Fehlt ein Foto, wird ein farbiger Platzhalter gedruckt.
 
 ## Stand
 
-Fertig (Pixar-Stil mit Weihnachtsmütze): alle 10 Figuren.
+Fertig (Pixar-Stil mit Weihnachtsmütze): alle 12 Figuren.

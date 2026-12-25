@@ -20,7 +20,7 @@ let beschaeftigt = false;
 // ======================================================================
 const ARTEN = {
   klassisch: { name: 'Klassisch', text: 'Jede Person spielt für sich. Wer zuerst alle Zutaten in Susis Küche bringt, gewinnt.', min: 2, max: 6 },
-  team: { name: 'Team-Spiel', text: 'Zweier-Teams (bei ungerader Zahl ein Dreier-Team) mit gemeinsamer Einkaufsliste. Ideal für 7–10 Personen.', min: 4, max: 10 },
+  team: { name: 'Team-Spiel', text: 'Zweier-Teams (bei ungerader Zahl ein Dreier-Team) mit gemeinsamer Einkaufsliste. Ideal für 7–12 Personen.', min: 4, max: 12 },
   gemeinsam: { name: 'Gemeinsam bis Heiligabend', text: 'Alle gegen den Adventskalender: Schafft ihr es, bevor Türchen 24 erreicht ist?', min: 2, max: 6 },
 };
 let wahl = { art: 'klassisch', figuren: [], kleine: false, start: 8 };

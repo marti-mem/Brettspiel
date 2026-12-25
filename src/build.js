@@ -675,7 +675,7 @@ function regelDatei() {
       <div class="susi" style="background-image:url(${bildUri('susi_mitte.jpg') || ''})"></div>
       <div class="karte">
         <h1><span class="a">Susis <span class="b">perfektes</span></span>Weihnachtsdinner</h1>
-        <div class="unter"><span>${sternHtml(3.2)} 2–6 Personen · bis 10 im Team</span><span>${sternHtml(3.2)} ab 7 Jahren</span><span>${sternHtml(3.2)} ca. 30–45 Minuten</span></div>
+        <div class="unter"><span>${sternHtml(3.2)} 2–6 Personen · bis 12 im Team</span><span>${sternHtml(3.2)} ab 7 Jahren</span><span>${sternHtml(3.2)} ca. 30–45 Minuten</span></div>
         <div class="story">Es ist der 24. Dezember! Susi ist für ihre Kochpartys berühmt, und heute hat sie sich etwas ganz Besonderes vorgenommen:
         <b>das perfekte Weihnachtsdinner</b> für Jakob und die ganze Familie. Doch oje, in der Küche fehlt noch so einiges: Erdäpfel für den Erdäpfelsalat, Maroni, Eier, Vanillekipferl, Kinderpunsch und ihr Geheimrezept …
         Zum Glück helfen alle beim Einkaufen mit! <b>Wer zuerst alle Zutaten von der eigenen ${LN} in Susis Weihnachtsküche bringt, wird Susis Chef-Gehilfe oder Chef-Gehilfin und gewinnt!</b></div>
@@ -746,7 +746,7 @@ function regelDatei() {
     <p>Hast du <b>alle 4 Sachen</b> von deiner ${LN}? Dann ab nach Hause! Wer als Erstes in <b>${Z}</b> ankommt, wird Susis Chef-Gehilfe oder Chef-Gehilfin und gewinnt.
     Die Küche musst du <b>genau</b> treffen! Würfelst du zu viel, ziehst du durch die Küche hindurch und auf einem anderen Weg wieder hinaus. Dann versuchst du es im nächsten Zug noch einmal. Wer möchte, spielt danach um die weiteren Plätze weiter.</p>
 
-    <h2>${sternHtml(4.6)}Team-Spiel für 7 bis 10 Personen</h2>
+    <h2>${sternHtml(4.6)}Team-Spiel für 7 bis 12 Personen</h2>
     <div class="box blau">
     <ul>
       <li>Bildet <b>Zweier-Teams</b> (bei ungerader Zahl ein Dreier-Team). Jede Person hat ihre eigene Figur, jedes Team <b>eine gemeinsame ${LN}</b>. Die Teams sind reihum dran, im Team wird abwechselnd gewürfelt.</li>
@@ -815,7 +815,7 @@ function deckelDatei() {
         <div class="t1">Susis <i>perfektes</i></div><div class="t2">Weihnachtsdinner</div>
         <div class="unter">${esc(D.untertitel)}</div>
         <div class="reihe">${D.orte.map(o => `<div style="--f:${o.farbe}">${emoHtml(o.ding.emoji, 10)}</div>`).join('')}</div>
-        <div class="info">2–6 Personen · bis 10 im Team · ab 7 Jahren · ca. 30–45 Minuten</div>
+        <div class="info">2–6 Personen · bis 12 im Team · ab 7 Jahren · ca. 30–45 Minuten</div>
         ${D.widmung ? `<div class="widmung">${esc(D.widmung)}</div>` : ''}
       </div>
     </div>
@@ -862,7 +862,7 @@ function schachtelDatei(kontrolle) {
   .band .bi{font-family:Fredoka;font-weight:500;font-size:3.6mm;color:#7a6a4f}
   .linien{position:absolute;inset:0;width:100%;height:100%}
   .lbl{position:absolute;font-family:Nunito;font-weight:800;font-size:3.4mm;color:#fff;background:rgba(200,0,150,.85);padding:0.5mm 1.5mm;border-radius:1mm}`;
-  const band = front => `<div class="band">${stechpalmeHtml(10)}<span class="bt"><b>Susis</b> <i>perfektes</i> Weihnachtsdinner</span>${front ? '<span class="bi">2–6 Personen · bis 10 im Team · ab 7 Jahren</span>' : ''}${stechpalmeHtml(10)}</div>`;
+  const band = front => `<div class="band">${stechpalmeHtml(10)}<span class="bt"><b>Susis</b> <i>perfektes</i> Weihnachtsdinner</span>${front ? '<span class="bi">2–6 Personen · bis 12 im Team · ab 7 Jahren</span>' : ''}${stechpalmeHtml(10)}</div>`;
   const flHtml = flaechen.map(f => {
     const quer = Math.abs(f.rot) === 90, L = quer ? f.h : f.w, Hh = quer ? f.w : f.h;
     return `<div class="flaeche" style="left:${f.x + f.w / 2 - L / 2}mm;top:${f.y + f.h / 2 - Hh / 2}mm;width:${L}mm;height:${Hh}mm;transform:rotate(${f.rot}deg)">${band(f.front)}</div>`;
@@ -880,7 +880,7 @@ function schachtelDatei(kontrolle) {
           <div class="t1">Susis <i>perfektes</i></div><div class="t2">Weihnachtsdinner</div>
           <div class="unter">${esc(D.untertitel)}</div>
           <div class="reihe">${D.orte.map(o => `<div style="--f:${o.farbe}">${emoHtml(o.ding.emoji, 11.5)}</div>`).join('')}</div>
-          <div class="info">2–6 Personen · bis 10 im Team · ab 7 Jahren · ca. 30–45 Minuten</div>
+          <div class="info">2–6 Personen · bis 12 im Team · ab 7 Jahren · ca. 30–45 Minuten</div>
         </div>
       </div>
       ${QR_SVG ? `<div class="qrbox"><div class="q">${qrHtml(20)}</div><span>Online spielen</span></div>` : ''}

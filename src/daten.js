@@ -62,6 +62,8 @@ const figuren = [
   { id: 'lukas',   name: 'Lukas',   farbe: '#ad1457' },
   { id: 'astrid',  name: 'Astrid',  farbe: '#6d4c41' },
   { id: 'marti',   name: 'Martin',  farbe: '#455a64' },
+  { id: 'christl', name: 'Christl', farbe: '#8e24aa' },
+  { id: 'andy',    name: 'Andy',    farbe: '#558b2f' },
 ];
 
 // Kartenarten der Wichtel-Karten
